@@ -4,6 +4,8 @@
 
 A simple app for performing analysis of lick microstructure in experiments of rodent ingestive behaviour. The webapp is hosted for use by UiT The Arctic University of Norway at [lickcalc.uit.no](https://lickcalc.uit.no).
 
+The app is described in the following publication: Volcko KL & McCutcheon JE. 2026. “ lickcalc: Easy Analysis of Lick Microstructure in Experiments of Rodent Ingestive Behaviour.” *European Journal of Neuroscience* 64, no. 7: e70708. https://doi.org/10.1111/ejn.70708.
+
 Earlier versions of this application can be found [here](https://github.com/jaimemcc/lickcalc_webapp) and [here](https://github.com/mccutcheonlab/Lick-Calc-GUI).
 
 ---
@@ -120,7 +122,7 @@ Core functions can also be extracted from this package and integrated with other
 ## Citations
 If you use `lickcalc` in your work, please cite us as follows:
 
-Volcko KL & McCutcheon JE (2026). lickcalc: Easy analysis of lick microstructure in experiments of rodent ingestive behaviour. *bioRxiv*, https://doi.org/10.64898/2026.03.09.710511
+Volcko KL & McCutcheon JE (2026). lickcalc: Easy Analysis of Lick Microstructure in Experiments of Rodent Ingestive Behaviour. *European Journal of Neuroscience* 64, no. 7: e70708. https://doi.org/10.1111/ejn.70708.
 
 **BibTeX:**
 ```bibtex

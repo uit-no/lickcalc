@@ -132,12 +132,12 @@ dcc.Store(id='lick-data'),
                 html.Div([
                     html.P([
                         html.Strong("Volcko KL & McCutcheon JE (2026). "),
-                        html.Em("lickcalc"),
-                        ": Easy analysis of lick microstructure in experiments of rodent ingestive behaviour. ",
-                        "bioRxiv, doi: ",
+                        "lickcalc: Easy Analysis of Lick Microstructure in Experiments of Rodent Ingestive Behaviour. ",
+                        html.Em("European Journal of Neuroscience"),
+                        " 64, no. 7: e70708. ",
                         html.A(
-                            "https://doi.org/10.64898/2026.03.09.710511",
-                            href="https://doi.org/10.64898/2026.03.09.710511",
+                            "https://doi.org/10.1111/ejn.70708",
+                            href="https://doi.org/10.1111/ejn.70708",
                             target="_blank"
                         )
                     ], style={"padding": "10px", "background-color": "#f8f9fa", "border-radius": "5px"}),
