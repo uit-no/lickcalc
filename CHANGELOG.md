@@ -16,6 +16,17 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 ### Fixed
 - No entries yet.
 
+## [1.2.2] - 2026-11-03
+
+### Added
+- No entries yet.
+
+### Changed
+- Version bump from 1.2.1 to 1.2.2.
+
+### Fixed
+- Lick lengths plot failing with "truth value of an array" error when onset and offset columns were loaded.
+
 ## [1.2.1] - 2026-07-25
 
 ### Added

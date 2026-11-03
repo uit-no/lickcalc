@@ -626,7 +626,8 @@ def make_longlicks_graph(longlick_fig_type, offset_key, ibi_slider, minlicks_sli
         longlick_max = "N/A"
         licklength = lickdata.get("licklength")
         if licklength is not None:
-            nlonglicks = "{}".format(len(lickdata.get("longlicks") or []))
+            longlicks = lickdata.get("longlicks")
+            nlonglicks = "{}".format(len(longlicks) if longlicks is not None else 0)
             longlick_max = "{:.2f}".format(np.max(licklength)) if len(licklength) > 0 else "0.00"
 
         if longlick_fig_type == 'intraburst_ili':

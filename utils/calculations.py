@@ -61,8 +61,8 @@ def compute_first_n_ili_summary(lick_times, offset_times, ibi, minlicks, longlic
 
     licks_arr = np.asarray(lick_times, dtype=float)
     all_ilis = np.diff(licks_arr)
-    burst_starts = list(getattr(lc_obj, 'burst_inds', []) or [])
-    burst_sizes = list(getattr(lc_obj, 'burst_licks', []) or [])
+    burst_starts = list(np.atleast_1d(getattr(lc_obj, 'burst_inds', None) if getattr(lc_obj, 'burst_inds', None) is not None else []))
+    burst_sizes = list(np.atleast_1d(getattr(lc_obj, 'burst_licks', None) if getattr(lc_obj, 'burst_licks', None) is not None else []))
 
     first_n_matrix = []
     for burst_start, burst_size in zip(burst_starts, burst_sizes):
