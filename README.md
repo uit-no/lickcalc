@@ -60,7 +60,7 @@ The app will then be available by opening a browser and typing `localhost:8050` 
 
 ## System Requirements (for local install)
 
-- Python 3.8 or newer
+- Python 3.10 or newer (the provided conda and pixi environments use Python 3.11)
 - Windows, macOS, or Linux
 - Conda or Mamba (recommended)
 

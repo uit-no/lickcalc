@@ -38,6 +38,8 @@ Last updated: 2026-07-25
   `environment.yml` and `pixi.lock`. Those environments need separate review
   and updates. Since deployment requirements use lower bounds rather than a
   lockfile, a fresh resolution may differ from the running deployment.
+- Updating an environment file does not upgrade an existing installation.
+  Update or recreate local environments and redeploy after reviewing changes.
 - Scheduled workflows must be present on the default branch and can be disabled
   after repository inactivity. Check the Actions tab if reminders stop.
 

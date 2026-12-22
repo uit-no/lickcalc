@@ -16,6 +16,17 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 ### Fixed
 - No entries yet.
 
+## [1.2.3] - 2026-12-22
+
+### Changed
+- Version bump from 1.2.2 to 1.2.3.
+- Raised minimum versions for security-affected deployment dependencies and
+  refreshed security-affected conda and pixi environment pins.
+- Updated the documented minimum Python version to 3.10.
+
+### Fixed
+- No entries yet.
+
 ## [1.2.2] - 2026-11-03
 
 ### Added
