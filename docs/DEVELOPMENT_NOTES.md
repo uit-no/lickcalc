@@ -27,9 +27,13 @@ Last updated: 2026-07-25
 - Dependabot checks pip requirements and GitHub Actions monthly. Review and test
   its pull requests; merging them does not by itself update a running deployment.
 - The Dependency maintenance workflow audits a fresh Python 3.12/Linux
-  resolution of `requirements.txt` on relevant pull requests and monthly. It
-  also opens a monthly issue mentioning @jaimemcc, unless an earlier reminder
-  is still open. It can be run manually from the Actions tab.
+  resolution of `requirements.txt` on relevant pull requests and monthly. Every
+  two months, it mentions @jaimemcc in a reminder issue, creating one or
+  commenting on an existing open reminder. A manual run also sends a reminder.
+- To receive reminder emails, enable email delivery for participating and
+  mentioned notifications in [GitHub notification settings](https://github.com/settings/notifications)
+  and ensure the repository is not ignored or muted. GitHub sends the email;
+  the workflow does not send email directly.
 - Relevant pull requests also install the requirements and run calculation and
   app smoke tests with Python 3.11 and 3.12. Review Dependabot minimum-version
   updates against these checks before merging.

@@ -11,7 +11,8 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 - No entries yet.
 
 ### Changed
-- No entries yet.
+- Send a GitHub maintenance reminder every two months, including when a
+  previous reminder is still open; dependency audits remain monthly.
 
 ### Fixed
 - No entries yet.

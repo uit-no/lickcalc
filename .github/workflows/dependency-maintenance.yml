@@ -7,6 +7,7 @@ on:
       - .github/workflows/dependency-maintenance.yml
   schedule:
     - cron: '23 9 10 * *'
+    - cron: '37 9 10 1,3,5,7,9,11 *'
   workflow_dispatch:
 
 permissions:
@@ -36,6 +37,7 @@ jobs:
           python -c "from app import app; client = app.server.test_client(); paths = ('/', '/_dash-layout', '/_dash-dependencies'); results = [(path, client.get(path).status_code) for path in paths]; print(results); assert all(status == 200 for _, status in results)"
 
   audit:
+    if: github.event_name != 'schedule' || github.event.schedule == '23 9 10 * *'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -48,7 +50,7 @@ jobs:
           inputs: requirements.txt
 
   reminder:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '37 9 10 1,3,5,7,9,11 *')
     runs-on: ubuntu-latest
     permissions:
       issues: write
@@ -56,14 +58,16 @@ jobs:
       group: dependency-maintenance-reminder
       cancel-in-progress: false
     steps:
-      - name: Open a reminder if one is not already open
+      - name: Create or comment on the reminder
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          count=$(gh issue list --state open --search '"Dependency maintenance reminder" in:title' \
-            --json title --jq '[.[] | select(.title == "Dependency maintenance reminder")] | length')
-          if [ "$count" -eq 0 ]; then
+          issue=$(gh issue list --state open --search '"Dependency maintenance reminder" in:title' \
+            --limit 100 --json number,title --jq '[.[] | select(.title == "Dependency maintenance reminder")][0].number // empty')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body '@jaimemcc It is time for the two-month dependency maintenance review. Please check the checklist above.'
+          else
             gh issue create --title "Dependency maintenance reminder" --body '@jaimemcc
 
           - [ ] Review Dependabot alerts and update pull requests.
