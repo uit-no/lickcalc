@@ -1,6 +1,6 @@
 Brotli>=1.0.9
 certifi>=2026.10.18
-click>=8.1.0
+click>=8.5.1
 colorama>=0.4.6
 dash>=4.4.1
 dash-bootstrap-components>=1.5.0
