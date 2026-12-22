@@ -16,6 +16,18 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 ### Fixed
 - No entries yet.
 
+## [1.2.4] - 2026-12-22
+
+### Changed
+- Version bump from 1.2.3 to 1.2.4.
+- Documented Python 3.11 as the minimum, matching the secure Pillow requirement.
+- Updated Python dependencies and GitHub Actions.
+
+### Fixed
+- Restored Python 3.11 compatibility for pip installations.
+- Prevented overlapping staging deployments from this workflow.
+- Added Python 3.11 and 3.12 compatibility checks for dependency pull requests.
+
 ## [1.2.3] - 2026-12-22
 
 ### Changed

@@ -13,6 +13,28 @@ permissions:
   contents: read
 
 jobs:
+  compatibility:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check dependencies and calculations
+        run: |
+          python -m pip check
+          python -m unittest discover -s tests -p test_first_n_ilis.py -v
+      - name: Smoke-test application endpoints
+        run: |
+          python -c "from app import app; client = app.server.test_client(); paths = ('/', '/_dash-layout', '/_dash-dependencies'); results = [(path, client.get(path).status_code) for path in paths]; print(results); assert all(status == 200 for _, status in results)"
+
   audit:
     runs-on: ubuntu-latest
     steps:

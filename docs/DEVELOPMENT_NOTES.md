@@ -30,6 +30,9 @@ Last updated: 2026-07-25
   resolution of `requirements.txt` on relevant pull requests and monthly. It
   also opens a monthly issue mentioning @jaimemcc, unless an earlier reminder
   is still open. It can be run manually from the Actions tab.
+- Relevant pull requests also install the requirements and run calculation and
+  app smoke tests with Python 3.11 and 3.12. Review Dependabot minimum-version
+  updates against these checks before merging.
 - Enable the dependency graph, Dependabot alerts, and Dependabot security
   updates in the repository's Code security settings. An administrator may
   need to enable them. Configure GitHub notifications to receive the reminder
