@@ -1,0 +1,54 @@
+name: Dependency maintenance
+
+on:
+  pull_request:
+    paths:
+      - requirements.txt
+      - .github/workflows/dependency-maintenance.yml
+  schedule:
+    - cron: '23 9 10 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit resolved deployment dependencies
+        uses: pypa/gh-action-pip-audit@v1.1.0
+        with:
+          inputs: requirements.txt
+
+  reminder:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    concurrency:
+      group: dependency-maintenance-reminder
+      cancel-in-progress: false
+    steps:
+      - name: Open a reminder if one is not already open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          count=$(gh issue list --state open --search '"Dependency maintenance reminder" in:title' \
+            --json title --jq '[.[] | select(.title == "Dependency maintenance reminder")] | length')
+          if [ "$count" -eq 0 ]; then
+            gh issue create --title "Dependency maintenance reminder" --body '@jaimemcc
+
+          - [ ] Review Dependabot alerts and update pull requests.
+          - [ ] Check the latest Dependency maintenance Actions run and address audit failures.
+          - [ ] Review the deployed environment and update/redeploy it as needed.
+          - [ ] Review the separately pinned conda and pixi environments.
+          - [ ] Smoke-test uploads, graphs, and exports after updates.
+
+          Close this issue when the review is complete.'
+          fi

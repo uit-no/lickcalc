@@ -22,6 +22,25 @@ Last updated: 2026-07-25
   - dash-bootstrap-components >= 1.5.0
   - trompy >= 0.17.1
 
+### Dependency maintenance
+
+- Dependabot checks pip requirements and GitHub Actions monthly. Review and test
+  its pull requests; merging them does not by itself update a running deployment.
+- The Dependency maintenance workflow audits a fresh Python 3.12/Linux
+  resolution of `requirements.txt` on relevant pull requests and monthly. It
+  also opens a monthly issue mentioning @jaimemcc, unless an earlier reminder
+  is still open. It can be run manually from the Actions tab.
+- Enable the dependency graph, Dependabot alerts, and Dependabot security
+  updates in the repository's Code security settings. An administrator may
+  need to enable them. Configure GitHub notifications to receive the reminder
+  and alerts.
+- The audit does not inspect the versions already installed in Azure, or
+  `environment.yml` and `pixi.lock`. Those environments need separate review
+  and updates. Since deployment requirements use lower bounds rather than a
+  lockfile, a fresh resolution may differ from the running deployment.
+- Scheduled workflows must be present on the default branch and can be disabled
+  after repository inactivity. Check the Actions tab if reminders stop.
+
 ## Future continuation checklist
 
 1. If continuing visual polish, tune one area at a time:
